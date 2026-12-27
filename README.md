@@ -54,18 +54,18 @@ Sealed hold-out, scored once:
 |---|---|---|
 | Ciprofloxacin | **0.99** | 0.69 |
 | Tobramycin | **0.98** | 0.55 |
-| Levofloxacin | **0.95** | 0.59 |
-| Tetracycline | **0.93** | 0.57 |
+| Levofloxacin | **0.96** | 0.59 |
+| Tetracycline | **0.94** | 0.57 |
 
 The control's PR-AUC here is the class prevalence. Its balanced accuracy is 0.50, its F1 and MCC are both 0, and its ROC-AUC is 0.50 — on lineages it has not seen, it predicts one class and nothing more.
 
-The same configuration performs best on all four drugs in both settings: resistance genes combined with the chromosomal mutation panel, gradient boosted. The pretrained embeddings, the CNN and the graph network performed comparably but did not improve on it.
+The same configuration performs best on all four drugs in both settings: resistance genes combined with the chromosomal mutation panel, gradient boosted. The pretrained embeddings and the CNN performed comparably without improving on it; the structure graph network performed worse than the embedding baseline it was meant to extend.
 
 ### Feature attribution
 
 SHAP values indicate which features each model relies on.
 
-For ciprofloxacin and levofloxacin the strongest are **parC:I80S** and **gyrA:S83L** — target-site mutations in DNA gyrase and topoisomerase IV. For tetracycline, **tetA**, **tetC**, **tetD** and MFS efflux pumps. For tobramycin, **AAC(6')-Ib**, **AAC(3)-IIa** and **AAC(3)-IIc**, all aminoglycoside-modifying enzymes.
+For ciprofloxacin and levofloxacin the strongest are **parC:I80S**, **gyrA:S83F** and **gyrA:S83I** — target-site mutations in DNA gyrase and topoisomerase IV. For tetracycline, **tetA**, **tetC**, **tetD** and MFS efflux pumps. For tobramycin, **AAC(6')-Ib**, **AAC(3)-IIa** and **AAC(3)-IIc**, all aminoglycoside-modifying enzymes.
 
 Each model draws on determinants established for its own drug class, and on a different set in each case.
 
@@ -94,7 +94,7 @@ A convolutional network trained on raw protein sequence gives a no-pretraining c
 
 ![Predict page](Predict%20Amr.png)
 
-Nine pages cover data exploration, model results against their controls, SHAP and attention interpretation, unexplained resistance, protein structures, and a prediction page that runs in the browser. That page takes a set of genes and mutations and returns a probability per drug, with the model's score on unseen lineages and the features that moved the prediction.
+Eight pages cover data exploration, model results against their controls, SHAP and attention interpretation, unexplained resistance, protein structures, and a prediction page that runs in the browser. That page takes a set of genes and mutations and returns a probability per drug, with the model's score on unseen lineages and the features that moved the prediction.
 
 ## Data
 
@@ -128,6 +128,6 @@ Candidate genes from the discovery step are statistical associations.
 
 ## Future work
 
-Section 8b of the notebook is written to score against genomes from NCBI Pathogen Detection, which would test more than a lineage split can. It has not been run.
+Section 8b of the notebook is written to score against genomes from NCBI Pathogen Detection, which would test more than a lineage split can.
 
 Scoring the mechanism classifier would complete the set of models the pipeline already builds.
