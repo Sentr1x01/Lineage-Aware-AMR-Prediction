@@ -124,7 +124,7 @@ The hold-out splits by lineage, but both halves come from BV-BRC, so it tests ge
 
 The mechanism classifier was built but not scored in this run.
 
-Candidate genes from the discovery step are statistical associations. Nothing here has been tested experimentally.
+Candidate genes from the discovery step are statistical associations.
 
 ## Future work
 
